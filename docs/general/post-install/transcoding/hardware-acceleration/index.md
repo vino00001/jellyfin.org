@@ -107,6 +107,28 @@ See the table below to pick the best hardware acceleration method for your hardw
 | Nvidia     | [NVENC (Windows)](./nvidia.md#windows-setups) | N/A                        | [NVENC (Linux)](./nvidia.md#linux-setups) |
 | Rockchip   | N/A                                           | N/A                        | [RKMPP](./rockchip.md)                    |
 
+
+### Verify That Hardware Acceleration is Working
+
+After enabling hardware acceleration, it is recommended to verify that it is actually working. Otherwise, Jellyfin might fall back to using software transcoding instead of transcoding via the GPU.
+
+To verify that hardware acceleration is enabled, follow these steps:
+
+1. Start playback of media that requires transcoding.
+2. Open the Jellyfin dashboard.
+3. Navigate to: Dashboard -> Logs
+4. Open the generated FFmpeg log.
+5. Inspect the row containing the Stream Mapping for the video stream.
+
+A successful hardware accelerated transcoding should NOT contain the following codecs:
+
+```bash
+libx264
+libx265
+```
+
+Any other codec indicates the successful use of hardware acceleration.
+
 ## Remote Hardware Acceleration
 
 If your Jellyfin server does not support hardware acceleration, but you have another machine that does, you can leverage [rffmpeg](https://github.com/joshuaboniface/rffmpeg) to delegate the transcoding to another machine.
